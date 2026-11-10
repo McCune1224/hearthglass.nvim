@@ -16,7 +16,10 @@
 --   * Type is gold on dark and burnt orange on light (syntax_type), so the
 --     type hue never washes out against the background;
 --   * more of the accent family is in play: functions are steel blue, the
---     preprocessor is terracotta pink, and diagnostic hints are cyan;
+--     preprocessor is terracotta pink, and diagnostic hints are green;
+--   * diagnostics use a real traffic-light set — red errors, gold/amber
+--     warnings, blue info and green hints/ok — with `red` kept separate from
+--     the hero accent so it never turns green or lilac;
 --   * PmenuSel sits on base4 instead of base3 so menu text keeps contrast
 --     now that base3 was lifted for comments.
 -- ============================================================================
@@ -61,7 +64,7 @@ function M.get_groups(c)
 		FoldColumn = { link = "SignColumn" },
 
 		Conceal = { fg = c.base5 },
-		SpellBad = { fg = c.base0, undercurl = true },
+		SpellBad = { fg = c.base0, sp = c.red, undercurl = true },
 		SpellCap = { link = "SpellBad" },
 		SpellLocal = { link = "SpellBad" },
 		SpellRare = { link = "SpellBad" },
@@ -85,7 +88,7 @@ function M.get_groups(c)
 		MoreMsg = { fg = c.cyan },
 		ModeMsg = { fg = c.blue },
 		ErrorMsg = { fg = c.base7, bg = c.red },
-		WarningMsg = { fg = c.base7, bg = c.orange },
+		WarningMsg = { fg = c.base7, bg = c.warning },
 
 		DiffAdd = { fg = c.green },
 		DiffChange = { fg = c.orange },
@@ -223,15 +226,15 @@ function M.get_groups(c)
 
 		-- lsp
 		DiagnosticError = { fg = c.red },
-		DiagnosticHint = { fg = c.cyan },
+		DiagnosticHint = { fg = c.green },
 		DiagnosticInfo = { fg = c.blue },
 		DiagnosticOk = { fg = c.green },
 		DiagnosticUnderlineError = { sp = c.red, undercurl = true },
-		DiagnosticUnderlineHint = { sp = c.base3, undercurl = true },
+		DiagnosticUnderlineHint = { sp = c.green, undercurl = true },
 		DiagnosticUnderlineInfo = { sp = c.blue, undercurl = true },
 		DiagnosticUnderlineOk = { sp = c.green, undercurl = true },
-		DiagnosticUnderlineWarn = { sp = c.orange, undercurl = true },
-		DiagnosticWarn = { fg = c.orange },
+		DiagnosticUnderlineWarn = { sp = c.warning, undercurl = true },
+		DiagnosticWarn = { fg = c.warning },
 		-- lsp highlights
 		["@lsp.type.class"] = { link = "@type" },
 		["@lsp.type.decorator"] = { link = "@function" },
@@ -287,9 +290,9 @@ function M.get_groups(c)
 		NotifyDEBUGBorder = { fg = c.base0 },
 		NotifyTRACEBorder = { fg = c.base0 },
 		NotifyERRORTitle = { fg = c.red },
-		NotifyWARNTitle = { fg = c.orange },
-		NotifyINFOTitle = { fg = c.green },
-		NotifyDEBUGTitle = { fg = c.blue },
+		NotifyWARNTitle = { fg = c.warning },
+		NotifyINFOTitle = { fg = c.blue },
+		NotifyDEBUGTitle = { fg = c.base3 },
 		NotifyTRACETitle = { fg = c.purple },
 		NotifyERRORIcon = { link = "NotifyERRORTitle" },
 		NotifyWARNIcon = { link = "NotifyWARNTitle" },

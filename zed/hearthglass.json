@@ -72,9 +72,9 @@
         "hidden": "#605240",
         "hidden.background": "#342c24",
         "hidden.border": "#4a3e30",
-        "hint": "#6b9480",
-        "hint.background": "#344438",
-        "hint.border": "#6b9480",
+        "hint": "#8a9a50",
+        "hint.background": "#3a4228",
+        "hint.border": "#8a9a50",
         "icon": "#e0cc98",
         "icon.accent": "#d77c3a",
         "icon.disabled": "#605240",
@@ -218,7 +218,7 @@
             "color": "#7894a8"
           },
           "hint": {
-            "color": "#6b9480"
+            "color": "#8a9a50"
           },
           "keyword": {
             "background_color": "#4a3528",
@@ -392,9 +392,9 @@
         "vim.visual_line.background": "#344438",
         "vim.visual_line.foreground": "#e0cc98",
         "vim.yank.background": "#3a4228",
-        "warning": "#d77c3a",
-        "warning.background": "#4a3528",
-        "warning.border": "#d77c3a"
+        "warning": "#d4a840",
+        "warning.background": "#4a3e20",
+        "warning.border": "#d4a840"
       }
     },
     {
@@ -466,9 +466,9 @@
         "hidden": "#7a7262",
         "hidden.background": "#e8e0d4",
         "hidden.border": "#989080",
-        "hint": "#356050",
-        "hint.background": "#d0d1c6",
-        "hint.border": "#356050",
+        "hint": "#486230",
+        "hint.background": "#d3d2c0",
+        "hint.border": "#486230",
         "icon": "#2a2218",
         "icon.accent": "#8a4820",
         "icon.disabled": "#7a7262",
@@ -612,7 +612,7 @@
             "color": "#385a78"
           },
           "hint": {
-            "color": "#356050"
+            "color": "#486230"
           },
           "keyword": {
             "background_color": "#dfcdbd",
@@ -786,9 +786,9 @@
         "vim.visual_line.background": "#d0d1c6",
         "vim.visual_line.foreground": "#2a2218",
         "vim.yank.background": "#d3d2c0",
-        "warning": "#8a4820",
-        "warning.background": "#dfcdbd",
-        "warning.border": "#8a4820"
+        "warning": "#7a6420",
+        "warning.background": "#dcd2bd",
+        "warning.border": "#7a6420"
       }
     }
   ]

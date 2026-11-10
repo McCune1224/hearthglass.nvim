@@ -165,7 +165,7 @@ local function build_syntax(c)
     ['function.builtin'] = { color = c.blue },
     ['function.method'] = { color = c.blue },
     ['function.method.call'] = { color = c.blue },
-    hint = { color = c.cyan },
+    hint = { color = c.green },
     keyword = { color = c.syntax_statement, background_color = c.light_orange },
     label = { color = c.syntax_statement, background_color = c.light_orange },
     link_text = { color = c.base0, font_style = 'italic' },
@@ -203,8 +203,9 @@ local function build_syntax(c)
   }
 end
 
--- The status colors (diff, diagnostics, git). Green and red stay the only
--- pair that carries meaning, exactly as in the Neovim theme.
+-- The status colors (diff, diagnostics, git). Red, amber and green are the
+-- semantic traffic light, with red kept separate from the hero accent exactly
+-- as in the Neovim theme.
 local function build_status(c)
   return {
     conflict = { color = c.orange, background = c.light_orange, border = c.orange },
@@ -212,7 +213,7 @@ local function build_status(c)
     deleted = { color = c.red, background = c.light_red, border = c.red },
     error = { color = c.red, background = c.light_red, border = c.red },
     hidden = { color = c.base4, background = c.base6, border = c.base5 },
-    hint = { color = c.cyan, background = c.light_cyan, border = c.cyan },
+    hint = { color = c.green, background = c.light_green, border = c.green },
     ignored = { color = c.base4, background = c.base6, border = c.base5 },
     info = { color = c.blue, background = c.light_blue, border = c.blue },
     modified = { color = c.orange, background = c.light_orange, border = c.orange },
@@ -220,7 +221,7 @@ local function build_status(c)
     renamed = { color = c.blue, background = c.light_blue, border = c.blue },
     success = { color = c.green, background = c.light_green, border = c.green },
     unreachable = { color = c.base3, background = c.base6, border = c.base5 },
-    warning = { color = c.orange, background = c.light_orange, border = c.orange },
+    warning = { color = c.warning, background = c.light_warning, border = c.warning },
   }
 end
 

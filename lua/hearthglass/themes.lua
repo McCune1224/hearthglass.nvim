@@ -1,7 +1,7 @@
 -- ============================================================================
 -- hearthglass/themes.lua
 --
--- The theme family. Each entry is a compact palette — the nine colors that
+-- The theme family. Each entry is a compact palette — the ten colors that
 -- define its character — plus the metadata every integration needs (Neovim,
 -- kitty, Zed, KDE).
 --
@@ -14,9 +14,15 @@
 --   gold        types, functions, numbers
 --   blue        functions, links, info
 --   green       diffs added, success, hints
+--   red         errors, deletions, failed diagnostics
+--
+-- `red` is deliberately independent of `crimson`: the hero can be green,
+-- lilac or ice blue, but an error always has to read as an error. `warning`
+-- defaults to `gold` and only needs an explicit value when the gold slot is
+-- too neutral to pass as a warning (Smoked Glass keeps a gray gold).
 --
 -- `colors.lua` expands the compact palette into the full deepwhite contract
--- (base0..base7, light_* slabs, the eight named accents). The original
+-- (base0..base7, light_* slabs, the named accents). The original
 -- `hearthglass` palette keeps its historical, hand-tuned values verbatim and
 -- is marked `legacy`; every other theme is derived from the compact data below
 -- so every theme stays structurally identical.
@@ -72,6 +78,7 @@ M.themes = {
       gold = '#fabd2f',
       blue = '#83a598',
       green = '#b8bb26',
+      red = '#ff6b5b',
     },
     light = {
       bg = '#fbf1c7',
@@ -83,6 +90,7 @@ M.themes = {
       gold = '#96600f',
       blue = '#076678',
       green = '#706b0c',
+      red = '#9d0006',
     },
   },
 
@@ -99,6 +107,7 @@ M.themes = {
       gold = '#d8b066',
       blue = '#8494a8',
       green = '#95a06a',
+      red = '#f0503f',
     },
     light = {
       bg = '#f8e9e2',
@@ -110,6 +119,7 @@ M.themes = {
       gold = '#876528',
       blue = '#405f78',
       green = '#526432',
+      red = '#a82b24',
     },
   },
 
@@ -126,6 +136,7 @@ M.themes = {
       gold = '#cfa765',
       blue = '#8a94b0',
       green = '#8fa06a',
+      red = '#d6555f',
     },
     light = {
       bg = '#f6eae8',
@@ -137,6 +148,7 @@ M.themes = {
       gold = '#846020',
       blue = '#4a5b86',
       green = '#506632',
+      red = '#9c2f3f',
     },
   },
 
@@ -153,6 +165,7 @@ M.themes = {
       gold = '#d98f3a',
       blue = '#7fb7c9',
       green = '#a9c08c',
+      red = '#e0655a',
     },
     light = {
       bg = '#f3ded0',
@@ -164,6 +177,7 @@ M.themes = {
       gold = '#7b4a0d',
       blue = '#28566b',
       green = '#435a20',
+      red = '#a53a2c',
     },
   },
 
@@ -180,6 +194,8 @@ M.themes = {
       gold = '#c9c9c4',
       blue = '#9fb4c7',
       green = '#aab8a4',
+      red = '#d96b5e',
+      warning = '#d9b45a',
     },
     light = {
       bg = '#f5f5f3',
@@ -191,6 +207,8 @@ M.themes = {
       gold = '#4d5054',
       blue = '#3c5f78',
       green = '#4f6350',
+      red = '#9a4034',
+      warning = '#7d5f1c',
     },
   },
 
@@ -207,6 +225,7 @@ M.themes = {
       gold = '#ebcb8b',
       blue = '#81a1c1',
       green = '#a3be8c',
+      red = '#cf7a82',
     },
     light = {
       bg = '#eceff4',
@@ -218,6 +237,7 @@ M.themes = {
       gold = '#7a641f',
       blue = '#35658a',
       green = '#4f6b3a',
+      red = '#9e3b47',
     },
   },
 
@@ -234,6 +254,7 @@ M.themes = {
       gold = '#e6c384',
       blue = '#7fb4ca',
       green = '#98bb6c',
+      red = '#e05555',
     },
     light = {
       bg = '#f2eedf',
@@ -245,6 +266,7 @@ M.themes = {
       gold = '#7a5c1f',
       blue = '#2f6f8a',
       green = '#4f6b2a',
+      red = '#a83232',
     },
   },
 
@@ -261,6 +283,7 @@ M.themes = {
       gold = '#dbbc7f',
       blue = '#7fbbb3',
       green = '#b8c98a',
+      red = '#e67e80',
     },
     light = {
       bg = '#f2efdf',
@@ -272,6 +295,7 @@ M.themes = {
       gold = '#7a5c1f',
       blue = '#2f6f6a',
       green = '#4f6b2a',
+      red = '#9c463d',
     },
   },
 }

@@ -53,8 +53,9 @@ local function contrast(a, b)
 end
 
 -- Every accent that is used as text in the scheme. `orange` is the hero;
--- `red` deliberately shares it. The derived cyan/purple also count.
-local text_accents = { 'orange', 'red', 'yellow', 'green', 'blue', 'cyan', 'purple', 'pink', 'rose' }
+-- `red` and `warning` are the semantic error/warning pair. The derived
+-- cyan/purple also count.
+local text_accents = { 'orange', 'red', 'warning', 'yellow', 'green', 'blue', 'cyan', 'purple', 'pink', 'rose' }
 
 local checks = {
   { name = 'base0', fg = 'base0', bg = 'base7', minimum = 7.0 },

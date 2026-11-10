@@ -1,0 +1,507 @@
+/* ============================================================================
+   Smoked Glass — Obsidian theme
+   Generated from lua/hearthglass/themes.lua by obsidian/build.lua.
+   Do not edit by hand; run `nvim --headless -l obsidian/build.lua`.
+
+   Both faces live in this one file: Obsidian's light/dark toggle switches
+   between body.theme-light and body.theme-dark.
+   ========================================================================== */
+
+body.theme-dark {
+  --background-primary              : #17181a;
+  --background-primary-alt          : #212326;
+  --background-secondary            : #212326;
+  --background-secondary-alt        : #2c2d2e;
+  --background-modifier-hover       : #343536;
+  --background-modifier-active      : #414142;
+  --background-modifier-selected    : rgba(232, 160, 90, 0.22);
+  --background-modifier-form-field  : #212326;
+  --background-modifier-border      : #555657;
+  --background-modifier-border-hover: #6e6f6f;
+  --background-modifier-border-focus: #e8a05a;
+  --background-modifier-error       : rgba(217, 107, 94, 0.25);
+  --background-modifier-error-hover : rgba(217, 107, 94, 0.35);
+  --background-modifier-success     : rgba(170, 184, 164, 0.25);
+  --background-modifier-message     : rgba(23, 24, 26, 0.90);
+  --divider-color                   : #555657;
+  --text-normal                     : #e7e7e4;
+  --text-muted                      : #9b9d9f;
+  --text-faint                      : #606163;
+  --text-error                      : #d96b5e;
+  --text-warning                    : #d9b45a;
+  --text-success                    : #aab8a4;
+  --text-accent                     : #e8a05a;
+  --text-accent-hover               : #b9b2a8;
+  --text-selection                  : rgba(232, 160, 90, 0.22);
+  --text-highlight-bg               : rgba(201, 201, 196, 0.28);
+  --text-on-accent                  : #17181a;
+  --text-on-accent-inverted         : #e7e7e4;
+  --link-color                      : #9fb4c7;
+  --link-color-hover                : #a5b6b6;
+  --link-external-color             : #9fb4c7;
+  --link-external-color-hover       : #a5b6b6;
+  --interactive-normal              : #212326;
+  --interactive-hover               : #343536;
+  --interactive-accent              : #e8a05a;
+  --interactive-accent-hover        : #b9b2a8;
+  --interactive-success             : #aab8a4;
+  --scrollbar-bg                    : transparent;
+  --scrollbar-thumb-bg              : rgba(155, 157, 159, 0.30);
+  --scrollbar-active-thumb-bg       : #e8a05a;
+  --scrollbar-width                 : 12px;
+  --code-background                 : #212326;
+  --code-normal                     : #e7e7e4;
+  --code-border                     : #555657;
+  --indentation-guide-color         : #3c3d3e;
+  --indentation-guide-color-active  : #6e6f6f;
+  --tag-background                  : rgba(232, 160, 90, 0.22);
+  --tag-color                       : #e8a05a;
+  --hg-selection                    : rgba(232, 160, 90, 0.22);
+  --hg-comment                      : #9b9d9f;
+  --hg-keyword                      : #c9a683;
+  --hg-string                       : #c9d0c4;
+  --hg-number                       : #c9c9c4;
+  --hg-function                     : #9fb4c7;
+  --hg-type                         : #c9c9c4;
+  --hg-attribute                    : #b9b2a8;
+  --hg-tag                          : #e8a05a;
+  --hg-operator                     : #e7e7e4;
+  --hg-property                     : #e7e7e4;
+  --hg-variable                     : #e7e7e4;
+  --hg-punctuation                  : #e7e7e4;
+  --hg-boolean                      : #c9c9c4;
+  --hg-link                         : #9fb4c7;
+  --hg-meta                         : #9b9d9f;
+}
+
+body.theme-light {
+  --background-primary              : #f5f5f3;
+  --background-primary-alt          : #e9e9e6;
+  --background-secondary            : #e9e9e6;
+  --background-secondary-alt        : #dfdfde;
+  --background-modifier-hover       : #d7d7d5;
+  --background-modifier-active      : #cacac9;
+  --background-modifier-selected    : rgba(138, 76, 14, 0.16);
+  --background-modifier-form-field  : #e9e9e6;
+  --background-modifier-border      : #b4b4b3;
+  --background-modifier-border-hover: #9a9a9a;
+  --background-modifier-border-focus: #8a4c0e;
+  --background-modifier-error       : rgba(154, 64, 52, 0.20);
+  --background-modifier-error-hover : rgba(154, 64, 52, 0.30);
+  --background-modifier-success     : rgba(79, 99, 80, 0.20);
+  --background-modifier-message     : rgba(245, 245, 243, 0.92);
+  --divider-color                   : #b4b4b3;
+  --text-normal                     : #1c1d1f;
+  --text-muted                      : #626568;
+  --text-faint                      : #8b8d8f;
+  --text-error                      : #9a4034;
+  --text-warning                    : #7d5f1c;
+  --text-success                    : #4f6350;
+  --text-accent                     : #8a4c0e;
+  --text-accent-hover               : #6b6258;
+  --text-selection                  : rgba(138, 76, 14, 0.16);
+  --text-highlight-bg               : rgba(77, 80, 84, 0.24);
+  --text-on-accent                  : #f5f5f3;
+  --text-on-accent-inverted         : #1c1d1f;
+  --link-color                      : #3c5f78;
+  --link-color-hover                : #466164;
+  --link-external-color             : #3c5f78;
+  --link-external-color-hover       : #466164;
+  --interactive-normal              : #e9e9e6;
+  --interactive-hover               : #d7d7d5;
+  --interactive-accent              : #8a4c0e;
+  --interactive-accent-hover        : #6b6258;
+  --interactive-success             : #4f6350;
+  --scrollbar-bg                    : transparent;
+  --scrollbar-thumb-bg              : rgba(98, 101, 104, 0.30);
+  --scrollbar-active-thumb-bg       : #8a4c0e;
+  --scrollbar-width                 : 12px;
+  --code-background                 : #e9e9e6;
+  --code-normal                     : #1c1d1f;
+  --code-border                     : #b4b4b3;
+  --indentation-guide-color         : #cececd;
+  --indentation-guide-color-active  : #9a9a9a;
+  --tag-background                  : rgba(138, 76, 14, 0.16);
+  --tag-color                       : #8a4c0e;
+  --hg-selection                    : rgba(138, 76, 14, 0.16);
+  --hg-comment                      : #626568;
+  --hg-keyword                      : #775939;
+  --hg-string                       : #364038;
+  --hg-number                       : #4d5054;
+  --hg-function                     : #3c5f78;
+  --hg-type                         : #8a4c0e;
+  --hg-attribute                    : #6b6258;
+  --hg-tag                          : #8a4c0e;
+  --hg-operator                     : #1c1d1f;
+  --hg-property                     : #1c1d1f;
+  --hg-variable                     : #1c1d1f;
+  --hg-punctuation                  : #1c1d1f;
+  --hg-boolean                      : #4d5054;
+  --hg-link                         : #3c5f78;
+  --hg-meta                         : #626568;
+}
+
+/* ===========================================================================
+   STRUCTURE / CHROME
+   ========================================================================= */
+
+/* Sidebars, headers, status bar sit on the secondary surfaces */
+.workspace-split,
+.workspace-leaf,
+.workspace-tabs,
+.mod-left-split,
+.mod-right-split,
+.workspace-sidedock-vault-profile,
+.workspace-drawer,
+.workspace-drawer-header,
+.workspace-drawer-header-info,
+.workspace-tab-header-container {
+  background-color: var(--background-secondary);
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: var(--background-primary);
+  color: var(--text-accent);
+}
+
+.workspace-tab-header.is-active {
+  border-top: 2px solid var(--interactive-accent);
+}
+
+/* Active state on the current file in the file explorer */
+.nav-file.is-active > .nav-file-title,
+.nav-folder.is-active > .nav-folder-title,
+.workspace-leaf-content[data-type="file-explorer"] .nav-file.is-active .nav-file-title-content {
+  color: var(--text-accent);
+  background-color: var(--background-modifier-selected);
+}
+
+/* Status bar */
+.status-bar {
+  background-color: var(--background-secondary-alt);
+  color: var(--text-muted);
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+/* Title bar / menu */
+.titlebar,
+.titlebar-text,
+.workspace-drawer-header-icon {
+  color: var(--text-normal);
+}
+
+/* Inputs / search */
+.input-label,
+.setting-item-name,
+.setting-item-description {
+  color: var(--text-normal);
+}
+.setting-item-description { color: var(--text-muted); }
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+.dropdown,
+.prompt-input {
+  background-color: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-normal);
+}
+input:focus,
+textarea:focus,
+.dropdown:focus,
+.prompt-input:focus {
+  border-color: var(--background-modifier-border-focus);
+  box-shadow: 0 0 0 1px var(--background-modifier-border-focus);
+}
+
+/* Selection */
+::selection { background-color: var(--text-selection); }
+
+/* ===========================================================================
+   MARKDOWN — READING VIEW
+   ========================================================================= */
+
+.markdown-preview-view {
+  color: var(--text-normal);
+}
+
+/* Headings: warm accent, bold, subtle size ramp */
+.markdown-preview-view h1,
+.markdown-preview-view h2,
+.markdown-preview-view h3,
+.markdown-preview-view h4,
+.markdown-preview-view h5,
+.markdown-preview-view h6 {
+  color: var(--text-accent);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.markdown-preview-view h1 { font-size: 1.9em; border-bottom: 1px solid var(--background-modifier-border); padding-bottom: 0.2em; }
+.markdown-preview-view h2 { font-size: 1.5em; }
+.markdown-preview-view h3 { font-size: 1.25em; }
+.markdown-preview-view h4 { font-size: 1.1em; }
+.markdown-preview-view h5,
+.markdown-preview-view h6 { font-size: 1em; color: var(--text-accent-hover); }
+
+/* Links */
+.markdown-preview-view a,
+.markdown-preview-view a.internal-link,
+.cm-s-obsidian span.cm-link,
+.cm-s-obsidian span.cm-hmd-internal-link {
+  color: var(--text-accent);
+  text-decoration: none;
+}
+.markdown-preview-view a:hover,
+.markdown-preview-view a.internal-link:hover {
+  color: var(--text-accent-hover);
+  text-decoration: underline;
+}
+.markdown-preview-view a.external-link { color: var(--text-accent); }
+
+/* Blockquotes */
+.markdown-preview-view blockquote {
+  border-left: 3px solid var(--interactive-accent);
+  background-color: var(--background-primary-alt);
+  color: var(--text-muted);
+  padding: 0.6em 1em;
+  margin: 1em 0;
+  border-radius: var(--radius-s);
+}
+
+/* Inline code + fenced code */
+.markdown-preview-view code,
+.cm-s-obsidian span.cm-inline-code {
+  background-color: var(--code-background);
+  color: var(--code-normal);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-s);
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+
+.markdown-preview-view pre {
+  background-color: var(--code-background);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-m);
+  padding: 0.9em 1em;
+}
+.markdown-preview-view pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* Tables */
+.markdown-preview-view table {
+  border-collapse: collapse;
+}
+.markdown-preview-view th {
+  background-color: var(--background-primary-alt);
+  color: var(--text-accent);
+  border: 1px solid var(--background-modifier-border);
+}
+.markdown-preview-view td {
+  border: 1px solid var(--background-modifier-border);
+}
+.markdown-preview-view tr:nth-child(even) td {
+  background-color: var(--background-primary-alt);
+}
+
+/* Horizontal rule */
+.markdown-preview-view hr {
+  border: none;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+/* Tags */
+.markdown-preview-view .tag,
+.cm-s-obsidian .cm-hashtag {
+  background-color: var(--background-modifier-selected);
+  color: var(--text-accent);
+  border-radius: var(--radius-s);
+  padding: 0.1em 0.5em;
+  font-size: 0.85em;
+}
+
+/* Task checkboxes */
+.markdown-preview-view ul > li.task-list-item.is-checked,
+.markdown-preview-view li[data-task="x"] .task-list-item-checkbox,
+input[type="checkbox"] {
+  accent-color: var(--interactive-accent);
+}
+
+/* Callouts — tint title/icon with the role color */
+.callout {
+  border-left: 3px solid var(--callout-color, var(--interactive-accent));
+  background-color: var(--background-primary-alt);
+}
+.callout-title {
+  color: var(--callout-color, var(--text-accent));
+  font-weight: 600;
+}
+.callout[data-callout="note"],
+.callout[data-callout="info"]     { --callout-color: var(--text-accent); }
+.callout[data-callout="tip"],
+.callout[data-callout="success"]  { --callout-color: var(--text-success); }
+.callout[data-callout="warning"],
+.callout[data-callout="caution"]  { --callout-color: var(--text-warning); }
+.callout[data-callout="danger"],
+.callout[data-callout="error"]    { --callout-color: var(--text-error); }
+.callout[data-callout="question"],
+.callout[data-callout="help"]     { --callout-color: var(--hg-function); }
+.callout[data-callout="quote"],
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"]  { --callout-color: var(--hg-attribute); }
+
+/* ===========================================================================
+   MARKDOWN — EDITOR (CodeMirror) — source mode + live preview tokens
+   ========================================================================= */
+
+.cm-s-obsidian .cm-header,
+.cm-s-obsidian .cm-header-1,
+.cm-s-obsidian .cm-header-2,
+.cm-s-obsidian .cm-header-3,
+.cm-s-obsidian .cm-header-4,
+.cm-s-obsidian .cm-header-5,
+.cm-s-obsidian .cm-header-6 {
+  color: var(--text-accent);
+  font-weight: 700;
+}
+.cm-s-obsidian .cm-header-1 { font-size: 1.9em; }
+.cm-s-obsidian .cm-header-2 { font-size: 1.5em; }
+.cm-s-obsidian .cm-header-3 { font-size: 1.25em; }
+.cm-s-obsidian .cm-header-4 { font-size: 1.1em; }
+
+.cm-s-obsidian .cm-quote {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.cm-s-obsidian .cm-comment        { color: var(--hg-comment); font-style: italic; }
+.cm-s-obsidian .cm-keyword        { color: var(--hg-keyword); }
+.cm-s-obsidian .cm-string         { color: var(--hg-string); }
+.cm-s-obsidian .cm-string-2       { color: var(--hg-string); }
+.cm-s-obsidian .cm-number         { color: var(--hg-number); }
+.cm-s-obsidian .cm-atom           { color: var(--hg-boolean); }
+.cm-s-obsidian .cm-def            { color: var(--hg-function); }
+.cm-s-obsidian .cm-variable       { color: var(--hg-variable); }
+.cm-s-obsidian .cm-variable-2     { color: var(--hg-variable); }
+.cm-s-obsidian .cm-variable-3     { color: var(--hg-type); }
+.cm-s-obsidian .cm-property       { color: var(--hg-property); }
+.cm-s-obsidian .cm-operator       { color: var(--hg-operator); }
+.cm-s-obsidian .cm-tag            { color: var(--hg-tag); }
+.cm-s-obsidian .cm-attribute      { color: var(--hg-attribute); }
+.cm-s-obsidian .cm-meta           { color: var(--hg-meta); }
+.cm-s-obsidian .cm-bracket        { color: var(--hg-punctuation); }
+.cm-s-obsidian .cm-punctuation    { color: var(--hg-punctuation); }
+.cm-s-obsidian .cm-link            { color: var(--hg-link); }
+.cm-s-obsidian .cm-url             { color: var(--hg-link); text-decoration: underline; }
+.cm-s-obsidian .cm-strong          { color: var(--text-normal); font-weight: 700; }
+.cm-s-obsidian .cm-em              { color: var(--text-normal); font-style: italic; }
+.cm-s-obsidian .cm-hr              { color: var(--background-modifier-border); }
+
+/* Active line + selection in the editor */
+.cm-active.cm-line,
+.CodeMirror-activeline-background,
+.cm-s-obsidian .CodeMirror-activeline .CodeMirror-linenumber {
+  background-color: var(--background-primary-alt);
+}
+.cm-selectionBackground,
+.CodeMirror-selected,
+.cm-s-obsidian .CodeMirror-selected,
+.cm-s-obsidian div.CodeMirror-selected,
+.cm-s-obsidian .cm-selectionBackground {
+  background-color: var(--hg-selection) !important;
+}
+
+/* Cursor + gutter */
+.cm-s-obsidian .CodeMirror-cursor { border-left: 2px solid var(--interactive-accent); }
+.cm-s-obsidian .CodeMirror-linenumber { color: var(--text-faint); }
+.cm-s-obsidian .CodeMirror-gutters { background-color: var(--background-primary); border-right: 1px solid var(--background-modifier-border); }
+
+/* ===========================================================================
+   PRISM (reading-view fenced code) TOKENS
+   ========================================================================= */
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata      { color: var(--hg-comment); font-style: italic; }
+
+.token.punctuation { color: var(--hg-punctuation); }
+
+.token.keyword,
+.token.boolean,
+.token.constant,
+.token.symbol     { color: var(--hg-keyword); }
+
+.token.tag,
+.token.deleted,
+.token.selector   { color: var(--hg-tag); }
+
+.token.attr-name,
+.token.attribute,
+.token.namespace  { color: var(--hg-attribute); }
+
+.token.function,
+.token.class-name { color: var(--hg-function); }
+
+.token.string,
+.token.char,
+.token.inserted,
+.token.regex      { color: var(--hg-string); }
+
+.token.number     { color: var(--hg-number); }
+
+.token.operator,
+.token.entity,
+.token.url        { color: var(--hg-operator); }
+
+.token.property,
+.token.variable   { color: var(--hg-property); }
+
+.token.type,
+.token.builtin,
+.token.important  { color: var(--hg-type); }
+
+.token.parameter  { color: var(--hg-variable); }
+
+.token.italic     { font-style: italic; }
+.token.bold       { font-weight: 700; }
+
+/* ===========================================================================
+   MISC POLISH
+   ========================================================================= */
+
+/* Graph view nodes use the accent for the active file */
+.graph-view.color-circle,
+.graph-view.color-fill-highlight,
+.graph-view.color-line-highlight {
+  color: var(--interactive-accent);
+}
+.graph-view.color-text {
+  color: var(--text-normal);
+}
+.graph-view.color-line {
+  color: var(--background-modifier-border);
+}
+.graph-view.color-fill {
+  color: var(--text-muted);
+}
+
+/* Kanban / dataview-ish accents */
+.dataview.inline-field-key,
+.dataview.inline-field-value {
+  background-color: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+}
+
+/* Progress / meter bits */
+.progress-bar,
+input[type="range"] {
+  accent-color: var(--interactive-accent);
+}

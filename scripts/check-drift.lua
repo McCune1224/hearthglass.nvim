@@ -7,6 +7,8 @@
 --   * kitty/palettes.json matches every exported slot exactly, and every
 --     shipped kitty/<key>.conf uses those slots;
 --   * every zed/<key>.json is byte-for-byte what hearthglass.zed generates;
+--   * every obsidian/<key>/theme.css and manifest.json is byte-for-byte what
+--     hearthglass.obsidian generates;
 --   * kde/palettes.json matches every exported theme and face exactly, and
 --     kde/themes.json covers the same family in the same order.
 --
@@ -255,6 +257,36 @@ for _, key in ipairs(themes.keys()) do
 end
 if failures == zed_failures then
   print('  zed/*.json matches the generator byte for byte')
+end
+
+-- ---------------------------------------------------------------------------
+-- Obsidian
+-- ---------------------------------------------------------------------------
+
+print('obsidian')
+local obsidian_failures = failures
+local obsidian = require('hearthglass.obsidian')
+local obsidian_template = read_file(root .. '/obsidian/template.css')
+if not obsidian_template then
+  fail('missing obsidian/template.css')
+else
+  for _, key in ipairs(themes.keys()) do
+    local css = read_file(root .. '/obsidian/' .. key .. '/theme.css')
+    if not css then
+      fail('missing obsidian/' .. key .. '/theme.css')
+    elseif css ~= obsidian.css({}, key, obsidian_template) then
+      fail('obsidian/' .. key .. '/theme.css differs from the generator')
+    end
+    local manifest = read_file(root .. '/obsidian/' .. key .. '/manifest.json')
+    if not manifest then
+      fail('missing obsidian/' .. key .. '/manifest.json')
+    elseif manifest ~= obsidian.manifest(key) then
+      fail('obsidian/' .. key .. '/manifest.json differs from the generator')
+    end
+  end
+end
+if failures == obsidian_failures then
+  print('  obsidian/*/ matches the generator byte for byte')
 end
 
 -- ---------------------------------------------------------------------------

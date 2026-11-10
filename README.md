@@ -5,8 +5,8 @@
 </p>
 
 Nine Neovim colorschemes for the glow between dark and light: warm ivory ink
-over hearth ash, one hero accent per family, green and red kept for diffs and
-diagnostics.
+over hearth ash, one hero accent per family, red and amber and green kept for
+errors, warnings and diffs.
 
 ![The nine Hearthglass themes](assets/previews/family.svg)
 
@@ -162,6 +162,20 @@ in `settings.json`:
 }
 ```
 
+## Obsidian
+
+All nine families ship as Obsidian themes in `obsidian/<key>/`. Each theme
+carries both faces in one `theme.css`, so Obsidian's own Light/Dark toggle
+picks the matching palette automatically.
+
+```sh
+nvim --headless -l obsidian/build.lua --install ~/Notes/.obsidian/themes
+```
+
+Then choose "Hearthglass", "Sea Glass", "Frosted Glass" and friends under
+**Settings → Appearance → Themes**. Drop `--install` to write the themes into
+`obsidian/` in the repository instead, or add `--theme seaglass` for one family.
+
 ## KDE Plasma
 
 All nine ship as Plasma 6 global themes, light and dark, with the full Clay-style
@@ -185,6 +199,7 @@ from those two files:
 ```sh
 nvim --headless -l kitty/export.lua && python3 kitty/hearthglass.py build kitty
 nvim --headless -l zed/build.lua
+nvim --headless -l obsidian/build.lua
 nvim --headless -l kde/export.lua && python3 kde/build.py
 nvim --headless -l scripts/build-readme-assets.lua
 ```

@@ -11,10 +11,14 @@
 --
 --   * the ramp keeps the same lightness steps as the original, so comments,
 --     selections and the cursorline sit where deepwhite expects them;
---   * the hero accent (crimson) becomes `orange` for cursor, search, warnings
---     and the mode block;
+--   * the hero accent (crimson) becomes `orange` for cursor, search and the
+--     mode block;
 --   * a second accent becomes `rose` for keyword syntax, keeping it distinct
 --     from the orange UI signals;
+--   * `red` is its own semantic color, never the hero: errors, deletions and
+--     failed diagnostics stay red even when the hero is green or lilac;
+--   * `warning` follows `gold` unless the theme's gold is too neutral to read
+--     as a warning (Smoked Glass supplies its own amber);
 --   * terracotta becomes `pink` (preprocessor), so the secondary accent stays
 --     in play next to the hero instead of collapsing into one hue;
 --   * cyan and purple are mixed from the compact palette rather than invented,
@@ -31,12 +35,14 @@ local M = {}
 
 -- Legacy accents, retaining deepwhite's semantic names. Orange carries the
 -- UI hero role while rose carries keyword syntax so the two do not collapse
--- into one signal. Green and red remain vivid as context colors. The quiet
+-- into one signal. Green and red remain vivid as context colors; red is the
+-- legacy hand-tuned error red, kept independent of the orange hero. The quiet
 -- supporting accents (cyan/blue/purple/pink) stay desaturated.
 local accents = {
   dark = {
     orange = '#d77c3a',
     yellow = '#d4a840',
+    warning = '#d4a840',
     cyan = '#6b9480',
     green = '#8a9a50',
     blue = '#7894a8',
@@ -48,6 +54,7 @@ local accents = {
   light = {
     orange = '#8a4820',
     yellow = '#7a6420',
+    warning = '#7a6420',
     cyan = '#356050',
     green = '#486230',
     blue = '#385a78',
@@ -89,6 +96,7 @@ local palettes = {
 local dark_tints = {
   light_orange = '#4a3528', -- burnt umber
   light_yellow = '#4a3e20', -- gold umber
+  light_warning = '#4a3e20', -- warning shares the gold umber in legacy
   light_cyan = '#344438', -- sage umber
   light_green = '#3a4228', -- olive umber
   light_blue = '#364858', -- steel umber
@@ -126,6 +134,7 @@ M.blend = blend
 local tint_names = {
   light_orange = 'orange',
   light_yellow = 'yellow',
+  light_warning = 'warning',
   light_cyan = 'cyan',
   light_green = 'green',
   light_blue = 'blue',
@@ -158,11 +167,13 @@ local function expand(compact, kind)
   }
 
   local color_accents = {
-    -- The crimson hero doubles as `red` so errors, deletions and the cursor
-    -- all come from the same wound; the theme never introduces a second red.
+    -- The hero accent drives the cursor, search and mode block. `red` is a
+    -- separate semantic slot so an error underline stays red even when the
+    -- hero is green (Leaded Glass) or ice blue (Frosted Glass).
     orange = compact.crimson,
-    red = compact.crimson,
+    red = compact.red,
     yellow = compact.gold,
+    warning = compact.warning or compact.gold,
     green = compact.green,
     blue = compact.blue,
     cyan = blend(compact.blue, compact.green, 0.5),
