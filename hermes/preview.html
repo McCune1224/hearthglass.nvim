@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hearthglass for Hermes Desktop — 18 skins</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 32px 64px; background: #101012; color: #e7e7e4;
+         font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  header { max-width: 1180px; margin: 0 auto 36px; }
+  h1 { font-size: 20px; font-weight: 600; letter-spacing: .01em; margin: 0 0 8px; }
+  header p { margin: 0; color: #9b9d9f; max-width: 62ch; }
+  section { max-width: 1180px; margin: 0 auto 28px; padding: 20px 22px 22px;
+             border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+  h2 { font-size: 15px; font-weight: 600; margin: 0 0 2px; letter-spacing: .01em; }
+  .tagline { margin: 0 0 14px; font-size: 12px; }
+  .strip { display: grid; grid-template-columns: 84px repeat(10, minmax(0, 1fr));
+            gap: 8px; margin-bottom: 8px; }
+  .meta { display: flex; flex-direction: column; justify-content: center; gap: 2px;
+           font-size: 11px; min-width: 0; }
+  .face { text-transform: uppercase; letter-spacing: .08em; opacity: .62; }
+  .skin { opacity: .95; }
+  .sw { display: flex; flex-direction: column; justify-content: space-between;
+         min-width: 0; min-height: 62px; padding: 7px; border-radius: 6px;
+         box-shadow: 0 0 0 1px rgba(128,128,128,.25); font-size: 10px;
+         overflow: hidden; }
+  .tag { text-transform: uppercase; letter-spacing: .06em; opacity: .72;
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hex { font-size: 10px; white-space: nowrap; }
+  @media (max-width: 820px) {
+    .strip { grid-template-columns: 64px repeat(10, minmax(0, 1fr)); gap: 5px; }
+    .sw { padding: 5px; min-height: 54px; }
+    .hex { font-size: 9px; }
+    .tag { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>hearthglass — 18 Hermes Desktop skins</h1>
+  <p>Nine families, a dark and a light face each, straight from
+  <code>lua/hearthglass/themes.lua</code>. Each strip is the palette that face
+  ships: surface, body ink, muted, rule, hero, gold, green, red, blue and
+  terracotta.</p>
+</header>
+ <section style="background:#f2eae0">
+  <h2 style="color:#2a2218">Hearthglass</h2>
+  <p class="tagline" style="color:#625a4a">The original: amber hero, ivory ink, hearth ash.</p>
+  <div class="strip">
+   <div class="meta"><span class="face">dark</span><span class="skin">hearthglass</span></div>
+    <div class="sw" style="background:#1e1814;color:#f5f5f5"><span class="tag">bg</span><span class="hex">#1e1814</span></div>
+    <div class="sw" style="background:#e0cc98;color:#101010"><span class="tag">ink</span><span class="hex">#e0cc98</span></div>
+    <div class="sw" style="background:#94836f;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#94836f</span></div>
+    <div class="sw" style="background:#4a3e30;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#4a3e30</span></div>
+    <div class="sw" style="background:#d77c3a;color:#f5f5f5"><span class="tag">hero</span><span class="hex">#d77c3a</span></div>
+    <div class="sw" style="background:#d4a840;color:#101010"><span class="tag">gold</span><span class="hex">#d4a840</span></div>
+    <div class="sw" style="background:#8a9a50;color:#f5f5f5"><span class="tag">green</span><span class="hex">#8a9a50</span></div>
+    <div class="sw" style="background:#d85848;color:#f5f5f5"><span class="tag">red</span><span class="hex">#d85848</span></div>
+    <div class="sw" style="background:#7894a8;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#7894a8</span></div>
+    <div class="sw" style="background:#c48870;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#c48870</span></div>
+  </div>
+  <div class="strip">
+   <div class="meta"><span class="face">light</span><span class="skin">hearthglass-light</span></div>
+    <div class="sw" style="background:#f2eae0;color:#101010"><span class="tag">bg</span><span class="hex">#f2eae0</span></div>
+    <div class="sw" style="background:#2a2218;color:#f5f5f5"><span class="tag">ink</span><span class="hex">#2a2218</span></div>
+    <div class="sw" style="background:#625a4a;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#625a4a</span></div>
+    <div class="sw" style="background:#989080;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#989080</span></div>
+    <div class="sw" style="background:#8a4820;color:#f5f5f5"><span class="tag">hero</span><span class="hex">#8a4820</span></div>
+    <div class="sw" style="background:#7a6420;color:#f5f5f5"><span class="tag">gold</span><span class="hex">#7a6420</span></div>
+    <div class="sw" style="background:#486230;color:#f5f5f5"><span class="tag">green</span><span class="hex">#486230</span></div>
+    <div class="sw" style="background:#b04830;color:#f5f5f5"><span class="tag">red</span><span class="hex">#b04830</span></div>
+    <div class="sw" style="background:#385a78;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#385a78</span></div>
+    <div class="sw" style="background:#884848;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#884848</span></div>
+  </div>
+ </section>
+ <section style="background:#fbf1c7">
+  <h2 style="color:#3c3836">Stained Glass</h2>
+  <p class="tagline" style="color:#74675c">Gruvbox bones, stained-glass fire. Retro warmth, hotter orange.</p>
+  <div class="strip">
+   <div class="meta"><span class="face">dark</span><span class="skin">stainedglass</span></div>
+    <div class="sw" style="background:#282828;color:#f5f5f5"><span class="tag">bg</span><span class="hex">#282828</span></div>
+    <div class="sw" style="background:#ebdbb2;color:#101010"><span class="tag">ink</span><span class="hex">#ebdbb2</span></div>
+    <div class="sw" style="background:#a89984;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#a89984</span></div>
+    <div class="sw" style="background:#645d53;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#645d53</span></div>
+    <div class="sw" style="background:#ff9845;color:#101010"><span class="tag">hero</span><span class="hex">#ff9845</span></div>
+    <div class="sw" style="background:#fabd2f;color:#101010"><span class="tag">gold</span><span class="hex">#fabd2f</span></div>
+    <div class="sw" style="background:#b8bb26;color:#101010"><span class="tag">green</span><span class="hex">#b8bb26</span></div>
+    <div class="sw" style="background:#ff6b5b;color:#f5f5f5"><span class="tag">red</span><span class="hex">#ff6b5b</span></div>
+    <div class="sw" style="background:#83a598;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#83a598</span></div>
+    <div class="sw" style="background:#ff5a44;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#ff5a44</span></div>
+  </div>
+  <div class="strip">
+   <div class="meta"><span class="face">light</span><span class="skin">stainedglass-light</span></div>
+    <div class="sw" style="background:#fbf1c7;color:#101010"><span class="tag">bg</span><span class="hex">#fbf1c7</span></div>
+    <div class="sw" style="background:#3c3836;color:#f5f5f5"><span class="tag">ink</span><span class="hex">#3c3836</span></div>
+    <div class="sw" style="background:#74675c;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#74675c</span></div>
+    <div class="sw" style="background:#ada189;color:#101010"><span class="tag">rule</span><span class="hex">#ada189</span></div>
+    <div class="sw" style="background:#9b3202;color:#f5f5f5"><span class="tag">hero</span><span class="hex">#9b3202</span></div>
+    <div class="sw" style="background:#96600f;color:#f5f5f5"><span class="tag">gold</span><span class="hex">#96600f</span></div>
+    <div class="sw" style="background:#706b0c;color:#f5f5f5"><span class="tag">green</span><span class="hex">#706b0c</span></div>
+    <div class="sw" style="background:#9d0006;color:#f5f5f5"><span class="tag">red</span><span class="hex">#9d0006</span></div>
+    <div class="sw" style="background:#076678;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#076678</span></div>
+    <div class="sw" style="background:#9d0006;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#9d0006</span></div>
+  </div>
+ </section>
+ <section style="background:#f8e9e2">
+  <h2 style="color:#351b17">Flame Glass</h2>
+  <p class="tagline" style="color:#82574f">Ruby glass and vermilion fire. Hotter and redder than wine.</p>
+  <div class="strip">
+   <div class="meta"><span class="face">dark</span><span class="skin">flameglass</span></div>
+    <div class="sw" style="background:#170c0a;color:#f5f5f5"><span class="tag">bg</span><span class="hex">#170c0a</span></div>
+    <div class="sw" style="background:#efdcd3;color:#101010"><span class="tag">ink</span><span class="hex">#efdcd3</span></div>
+    <div class="sw" style="background:#ab837b;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#ab837b</span></div>
+    <div class="sw" style="background:#5d443f;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#5d443f</span></div>
+    <div class="sw" style="background:#f04f3c;color:#f5f5f5"><span class="tag">hero</span><span class="hex">#f04f3c</span></div>
+    <div class="sw" style="background:#d8b066;color:#101010"><span class="tag">gold</span><span class="hex">#d8b066</span></div>
+    <div class="sw" style="background:#95a06a;color:#f5f5f5"><span class="tag">green</span><span class="hex">#95a06a</span></div>
+    <div class="sw" style="background:#f0503f;color:#f5f5f5"><span class="tag">red</span><span class="hex">#f0503f</span></div>
+    <div class="sw" style="background:#8494a8;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#8494a8</span></div>
+    <div class="sw" style="background:#d48554;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#d48554</span></div>
+  </div>
+  <div class="strip">
+   <div class="meta"><span class="face">light</span><span class="skin">flameglass-light</span></div>
+    <div class="sw" style="background:#f8e9e2;color:#101010"><span class="tag">bg</span><span class="hex">#f8e9e2</span></div>
+    <div class="sw" style="background:#351b17;color:#f5f5f5"><span class="tag">ink</span><span class="hex">#351b17</span></div>
+    <div class="sw" style="background:#82574f;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#82574f</span></div>
+    <div class="sw" style="background:#b4948d;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#b4948d</span></div>
+    <div class="sw" style="background:#a0281f;color:#f5f5f5"><span class="tag">hero</span><span class="hex">#a0281f</span></div>
+    <div class="sw" style="background:#876528;color:#f5f5f5"><span class="tag">gold</span><span class="hex">#876528</span></div>
+    <div class="sw" style="background:#526432;color:#f5f5f5"><span class="tag">green</span><span class="hex">#526432</span></div>
+    <div class="sw" style="background:#a82b24;color:#f5f5f5"><span class="tag">red</span><span class="hex">#a82b24</span></div>
+    <div class="sw" style="background:#405f78;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#405f78</span></div>
+    <div class="sw" style="background:#9f5232;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#9f5232</span></div>
+  </div>
+ </section>
+ <section style="background:#f6eae8">
+  <h2 style="color:#33201f">Cranberry Glass</h2>
+  <p class="tagline" style="color:#7d5b5e">Cranberry glass and plum shadow. A wine-dark rose that stays readable.</p>
+  <div class="strip">
+   <div class="meta"><span class="face">dark</span><span class="skin">cranberryglass</span></div>
+    <div class="sw" style="background:#1a0f14;color:#f5f5f5"><span class="tag">bg</span><span class="hex">#1a0f14</span></div>
+    <div class="sw" style="background:#ecd8d5;color:#101010"><span class="tag">ink</span><span class="hex">#ecd8d5</span></div>
+    <div class="sw" style="background:#a28386;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#a28386</span></div>
+    <div class="sw" style="background:#5a464a;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#5a464a</span></div>
+    <div class="sw" style="background:#d95a70;color:#f5f5f5"><span class="tag">hero</span><span class="hex">#d95a70</span></div>
+    <div class="sw" style="background:#cfa765;color:#101010"><span class="tag">gold</span><span class="hex">#cfa765</span></div>
+    <div class="sw" style="background:#8fa06a;color:#f5f5f5"><span class="tag">green</span><span class="hex">#8fa06a</span></div>
+    <div class="sw" style="background:#d6555f;color:#f5f5f5"><span class="tag">red</span><span class="hex">#d6555f</span></div>
+    <div class="sw" style="background:#8a94b0;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#8a94b0</span></div>
+    <div class="sw" style="background:#c1805f;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#c1805f</span></div>
+  </div>
+  <div class="strip">
+   <div class="meta"><span class="face">light</span><span class="skin">cranberryglass-light</span></div>
+    <div class="sw" style="background:#f6eae8;color:#101010"><span class="tag">bg</span><span class="hex">#f6eae8</span></div>
+    <div class="sw" style="background:#33201f;color:#f5f5f5"><span class="tag">ink</span><span class="hex">#33201f</span></div>
+    <div class="sw" style="background:#7d5b5e;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#7d5b5e</span></div>
+    <div class="sw" style="background:#b09798;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#b09798</span></div>
+    <div class="sw" style="background:#8e2f45;color:#f5f5f5"><span class="tag">hero</span><span class="hex">#8e2f45</span></div>
+    <div class="sw" style="background:#846020;color:#f5f5f5"><span class="tag">gold</span><span class="hex">#846020</span></div>
+    <div class="sw" style="background:#506632;color:#f5f5f5"><span class="tag">green</span><span class="hex">#506632</span></div>
+    <div class="sw" style="background:#9c2f3f;color:#f5f5f5"><span class="tag">red</span><span class="hex">#9c2f3f</span></div>
+    <div class="sw" style="background:#4a5b86;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#4a5b86</span></div>
+    <div class="sw" style="background:#9b5438;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#9b5438</span></div>
+  </div>
+ </section>
+ <section style="background:#f3ded0">
+  <h2 style="color:#12302f">Sea Glass</h2>
+  <p class="tagline" style="color:#4f6662">Sea glass, coral light and a deep teal shadow.</p>
+  <div class="strip">
+   <div class="meta"><span class="face">dark</span><span class="skin">seaglass</span></div>
+    <div class="sw" style="background:#0e2426;color:#f5f5f5"><span class="tag">bg</span><span class="hex">#0e2426</span></div>
+    <div class="sw" style="background:#f3ded0;color:#101010"><span class="tag">ink</span><span class="hex">#f3ded0</span></div>
+    <div class="sw" style="background:#93b3ac;color:#101010"><span class="tag">muted</span><span class="hex">#93b3ac</span></div>
+    <div class="sw" style="background:#4d6765;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#4d6765</span></div>
+    <div class="sw" style="background:#e08a6d;color:#101010"><span class="tag">hero</span><span class="hex">#e08a6d</span></div>
+    <div class="sw" style="background:#d98f3a;color:#f5f5f5"><span class="tag">gold</span><span class="hex">#d98f3a</span></div>
+    <div class="sw" style="background:#a9c08c;color:#101010"><span class="tag">green</span><span class="hex">#a9c08c</span></div>
+    <div class="sw" style="background:#e0655a;color:#f5f5f5"><span class="tag">red</span><span class="hex">#e0655a</span></div>
+    <div class="sw" style="background:#7fb7c9;color:#101010"><span class="tag">blue</span><span class="hex">#7fb7c9</span></div>
+    <div class="sw" style="background:#5fd6d2;color:#101010"><span class="tag">terra</span><span class="hex">#5fd6d2</span></div>
+  </div>
+  <div class="strip">
+   <div class="meta"><span class="face">light</span><span class="skin">seaglass-light</span></div>
+    <div class="sw" style="background:#f3ded0;color:#101010"><span class="tag">bg</span><span class="hex">#f3ded0</span></div>
+    <div class="sw" style="background:#12302f;color:#f5f5f5"><span class="tag">ink</span><span class="hex">#12302f</span></div>
+    <div class="sw" style="background:#4f6662;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#4f6662</span></div>
+    <div class="sw" style="background:#949890;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#949890</span></div>
+    <div class="sw" style="background:#83331f;color:#f5f5f5"><span class="tag">hero</span><span class="hex">#83331f</span></div>
+    <div class="sw" style="background:#7b4a0d;color:#f5f5f5"><span class="tag">gold</span><span class="hex">#7b4a0d</span></div>
+    <div class="sw" style="background:#435a20;color:#f5f5f5"><span class="tag">green</span><span class="hex">#435a20</span></div>
+    <div class="sw" style="background:#a53a2c;color:#f5f5f5"><span class="tag">red</span><span class="hex">#a53a2c</span></div>
+    <div class="sw" style="background:#28566b;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#28566b</span></div>
+    <div class="sw" style="background:#106a63;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#106a63</span></div>
+  </div>
+ </section>
+ <section style="background:#f5f5f3">
+  <h2 style="color:#1c1d1f">Smoked Glass</h2>
+  <p class="tagline" style="color:#626568">Smoked glass and one warm accent. Quiet code, clear cursor.</p>
+  <div class="strip">
+   <div class="meta"><span class="face">dark</span><span class="skin">smokedglass</span></div>
+    <div class="sw" style="background:#17181a;color:#f5f5f5"><span class="tag">bg</span><span class="hex">#17181a</span></div>
+    <div class="sw" style="background:#e7e7e4;color:#101010"><span class="tag">ink</span><span class="hex">#e7e7e4</span></div>
+    <div class="sw" style="background:#9b9d9f;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#9b9d9f</span></div>
+    <div class="sw" style="background:#555759;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#555759</span></div>
+    <div class="sw" style="background:#e8a05a;color:#101010"><span class="tag">hero</span><span class="hex">#e8a05a</span></div>
+    <div class="sw" style="background:#c9c9c4;color:#101010"><span class="tag">gold</span><span class="hex">#c9c9c4</span></div>
+    <div class="sw" style="background:#aab8a4;color:#101010"><span class="tag">green</span><span class="hex">#aab8a4</span></div>
+    <div class="sw" style="background:#d96b5e;color:#f5f5f5"><span class="tag">red</span><span class="hex">#d96b5e</span></div>
+    <div class="sw" style="background:#9fb4c7;color:#101010"><span class="tag">blue</span><span class="hex">#9fb4c7</span></div>
+    <div class="sw" style="background:#b9b2a8;color:#101010"><span class="tag">terra</span><span class="hex">#b9b2a8</span></div>
+  </div>
+  <div class="strip">
+   <div class="meta"><span class="face">light</span><span class="skin">smokedglass-light</span></div>
+    <div class="sw" style="background:#f5f5f3;color:#101010"><span class="tag">bg</span><span class="hex">#f5f5f3</span></div>
+    <div class="sw" style="background:#1c1d1f;color:#f5f5f5"><span class="tag">ink</span><span class="hex">#1c1d1f</span></div>
+    <div class="sw" style="background:#626568;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#626568</span></div>
+    <div class="sw" style="background:#a0a1a2;color:#101010"><span class="tag">rule</span><span class="hex">#a0a1a2</span></div>
+    <div class="sw" style="background:#8a4c0e;color:#f5f5f5"><span class="tag">hero</span><span class="hex">#8a4c0e</span></div>
+    <div class="sw" style="background:#4d5054;color:#f5f5f5"><span class="tag">gold</span><span class="hex">#4d5054</span></div>
+    <div class="sw" style="background:#4f6350;color:#f5f5f5"><span class="tag">green</span><span class="hex">#4f6350</span></div>
+    <div class="sw" style="background:#9a4034;color:#f5f5f5"><span class="tag">red</span><span class="hex">#9a4034</span></div>
+    <div class="sw" style="background:#3c5f78;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#3c5f78</span></div>
+    <div class="sw" style="background:#6b6258;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#6b6258</span></div>
+  </div>
+ </section>
+ <section style="background:#eceff4">
+  <h2 style="color:#2e3440">Frosted Glass</h2>
+  <p class="tagline" style="color:#5e6b80">Frosted glass, polar blue-gray and aurora accents. Cold and soft.</p>
+  <div class="strip">
+   <div class="meta"><span class="face">dark</span><span class="skin">frostedglass</span></div>
+    <div class="sw" style="background:#1f242c;color:#f5f5f5"><span class="tag">bg</span><span class="hex">#1f242c</span></div>
+    <div class="sw" style="background:#e5e9f0;color:#101010"><span class="tag">ink</span><span class="hex">#e5e9f0</span></div>
+    <div class="sw" style="background:#8391aa;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#8391aa</span></div>
+    <div class="sw" style="background:#4e5767;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#4e5767</span></div>
+    <div class="sw" style="background:#88c0d0;color:#101010"><span class="tag">hero</span><span class="hex">#88c0d0</span></div>
+    <div class="sw" style="background:#ebcb8b;color:#101010"><span class="tag">gold</span><span class="hex">#ebcb8b</span></div>
+    <div class="sw" style="background:#a3be8c;color:#101010"><span class="tag">green</span><span class="hex">#a3be8c</span></div>
+    <div class="sw" style="background:#cf7a82;color:#f5f5f5"><span class="tag">red</span><span class="hex">#cf7a82</span></div>
+    <div class="sw" style="background:#81a1c1;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#81a1c1</span></div>
+    <div class="sw" style="background:#d08770;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#d08770</span></div>
+  </div>
+  <div class="strip">
+   <div class="meta"><span class="face">light</span><span class="skin">frostedglass-light</span></div>
+    <div class="sw" style="background:#eceff4;color:#101010"><span class="tag">bg</span><span class="hex">#eceff4</span></div>
+    <div class="sw" style="background:#2e3440;color:#f5f5f5"><span class="tag">ink</span><span class="hex">#2e3440</span></div>
+    <div class="sw" style="background:#5e6b80;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#5e6b80</span></div>
+    <div class="sw" style="background:#9aa2b1;color:#101010"><span class="tag">rule</span><span class="hex">#9aa2b1</span></div>
+    <div class="sw" style="background:#286172;color:#f5f5f5"><span class="tag">hero</span><span class="hex">#286172</span></div>
+    <div class="sw" style="background:#7a641f;color:#f5f5f5"><span class="tag">gold</span><span class="hex">#7a641f</span></div>
+    <div class="sw" style="background:#4f6b3a;color:#f5f5f5"><span class="tag">green</span><span class="hex">#4f6b3a</span></div>
+    <div class="sw" style="background:#9e3b47;color:#f5f5f5"><span class="tag">red</span><span class="hex">#9e3b47</span></div>
+    <div class="sw" style="background:#35658a;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#35658a</span></div>
+    <div class="sw" style="background:#9a5a3a;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#9a5a3a</span></div>
+  </div>
+ </section>
+ <section style="background:#f2eedf">
+  <h2 style="color:#1f1f28">Cathedral Glass</h2>
+  <p class="tagline" style="color:#6a6a5a">Ink black and cathedral light: lilac, peony, carp yellow, spring green.</p>
+  <div class="strip">
+   <div class="meta"><span class="face">dark</span><span class="skin">cathedralglass</span></div>
+    <div class="sw" style="background:#16161d;color:#f5f5f5"><span class="tag">bg</span><span class="hex">#16161d</span></div>
+    <div class="sw" style="background:#dcd7ba;color:#101010"><span class="tag">ink</span><span class="hex">#dcd7ba</span></div>
+    <div class="sw" style="background:#808592;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#808592</span></div>
+    <div class="sw" style="background:#484a54;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#484a54</span></div>
+    <div class="sw" style="background:#9a85bd;color:#f5f5f5"><span class="tag">hero</span><span class="hex">#9a85bd</span></div>
+    <div class="sw" style="background:#e6c384;color:#101010"><span class="tag">gold</span><span class="hex">#e6c384</span></div>
+    <div class="sw" style="background:#98bb6c;color:#101010"><span class="tag">green</span><span class="hex">#98bb6c</span></div>
+    <div class="sw" style="background:#e05555;color:#f5f5f5"><span class="tag">red</span><span class="hex">#e05555</span></div>
+    <div class="sw" style="background:#7fb4ca;color:#101010"><span class="tag">blue</span><span class="hex">#7fb4ca</span></div>
+    <div class="sw" style="background:#d27e99;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#d27e99</span></div>
+  </div>
+  <div class="strip">
+   <div class="meta"><span class="face">light</span><span class="skin">cathedralglass-light</span></div>
+    <div class="sw" style="background:#f2eedf;color:#101010"><span class="tag">bg</span><span class="hex">#f2eedf</span></div>
+    <div class="sw" style="background:#1f1f28;color:#f5f5f5"><span class="tag">ink</span><span class="hex">#1f1f28</span></div>
+    <div class="sw" style="background:#6a6a5a;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#6a6a5a</span></div>
+    <div class="sw" style="background:#a3a192;color:#101010"><span class="tag">rule</span><span class="hex">#a3a192</span></div>
+    <div class="sw" style="background:#5a3f8f;color:#f5f5f5"><span class="tag">hero</span><span class="hex">#5a3f8f</span></div>
+    <div class="sw" style="background:#7a5c1f;color:#f5f5f5"><span class="tag">gold</span><span class="hex">#7a5c1f</span></div>
+    <div class="sw" style="background:#4f6b2a;color:#f5f5f5"><span class="tag">green</span><span class="hex">#4f6b2a</span></div>
+    <div class="sw" style="background:#a83232;color:#f5f5f5"><span class="tag">red</span><span class="hex">#a83232</span></div>
+    <div class="sw" style="background:#2f6f8a;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#2f6f8a</span></div>
+    <div class="sw" style="background:#9a4d6a;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#9a4d6a</span></div>
+  </div>
+ </section>
+ <section style="background:#f2efdf">
+  <h2 style="color:#3d484d">Leaded Glass</h2>
+  <p class="tagline" style="color:#59655d">Leaded glass, forest shadow, cream light, autumn orange and river aqua.</p>
+  <div class="strip">
+   <div class="meta"><span class="face">dark</span><span class="skin">leadedglass</span></div>
+    <div class="sw" style="background:#1e2320;color:#f5f5f5"><span class="tag">bg</span><span class="hex">#1e2320</span></div>
+    <div class="sw" style="background:#d3c6aa;color:#101010"><span class="tag">ink</span><span class="hex">#d3c6aa</span></div>
+    <div class="sw" style="background:#859289;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#859289</span></div>
+    <div class="sw" style="background:#4e5751;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#4e5751</span></div>
+    <div class="sw" style="background:#a7c080;color:#101010"><span class="tag">hero</span><span class="hex">#a7c080</span></div>
+    <div class="sw" style="background:#dbbc7f;color:#101010"><span class="tag">gold</span><span class="hex">#dbbc7f</span></div>
+    <div class="sw" style="background:#b8c98a;color:#101010"><span class="tag">green</span><span class="hex">#b8c98a</span></div>
+    <div class="sw" style="background:#e67e80;color:#f5f5f5"><span class="tag">red</span><span class="hex">#e67e80</span></div>
+    <div class="sw" style="background:#7fbbb3;color:#101010"><span class="tag">blue</span><span class="hex">#7fbbb3</span></div>
+    <div class="sw" style="background:#e69875;color:#101010"><span class="tag">terra</span><span class="hex">#e69875</span></div>
+  </div>
+  <div class="strip">
+   <div class="meta"><span class="face">light</span><span class="skin">leadedglass-light</span></div>
+    <div class="sw" style="background:#f2efdf;color:#101010"><span class="tag">bg</span><span class="hex">#f2efdf</span></div>
+    <div class="sw" style="background:#3d484d;color:#f5f5f5"><span class="tag">ink</span><span class="hex">#3d484d</span></div>
+    <div class="sw" style="background:#59655d;color:#f5f5f5"><span class="tag">muted</span><span class="hex">#59655d</span></div>
+    <div class="sw" style="background:#999f94;color:#f5f5f5"><span class="tag">rule</span><span class="hex">#999f94</span></div>
+    <div class="sw" style="background:#465f30;color:#f5f5f5"><span class="tag">hero</span><span class="hex">#465f30</span></div>
+    <div class="sw" style="background:#7a5c1f;color:#f5f5f5"><span class="tag">gold</span><span class="hex">#7a5c1f</span></div>
+    <div class="sw" style="background:#4f6b2a;color:#f5f5f5"><span class="tag">green</span><span class="hex">#4f6b2a</span></div>
+    <div class="sw" style="background:#9c463d;color:#f5f5f5"><span class="tag">red</span><span class="hex">#9c463d</span></div>
+    <div class="sw" style="background:#2f6f6a;color:#f5f5f5"><span class="tag">blue</span><span class="hex">#2f6f6a</span></div>
+    <div class="sw" style="background:#a3572c;color:#f5f5f5"><span class="tag">terra</span><span class="hex">#a3572c</span></div>
+  </div>
+ </section>
+</body>
+</html>
