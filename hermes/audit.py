@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit the hearthglass Hermes Desktop skins.
 
-Two passes, both run from the repository root:
+Three passes, all run from the repository root:
 
     python3 hermes/audit.py
 
@@ -17,13 +17,25 @@ Two passes, both run from the repository root:
    for `#rrggbb` form, the key set for exactness, names for uniqueness and for
    collisions with the desktop's built-in skins.
 
+3. **Plugin.** `hermes/desktop-plugin/plugin.js` is loaded in Node via
+   `hermes/check-plugin.mjs` (the sdk import stubbed to the real
+   `THEMES_AREA` value). Every registered DesktopTheme is checked against the
+   contract in `apps/desktop/src/themes/types.ts` — required colour keys,
+   `#rrggbb` values, complete terminal palettes, description length, no
+   built-in name collisions — and every slot is compared against the values
+   re-derived here from the Lua palette source, so a hand-edited or stale
+   plugin cannot drift from `build.py` unnoticed. The committed plugin file
+   is also compared byte for byte with a fresh `build.py` generation.
+
 Exits 1 on any failure.
 """
 
 from __future__ import annotations
 
+import json
 import math
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -33,8 +45,9 @@ import build  # noqa: E402  (sibling module, same directory)
 
 HEX = re.compile(r"^#[0-9a-f]{6}$")
 
-BUILTIN_SKINS = {"default", "mono", "slate", "daylight", "poseidon", "sisyphus",
-                 "charizard", "ares", "warm-lightmode"}
+BUILTIN_SKINS = {"default", "mono", "slate", "daylight", "warm-lightmode",
+                 "poseidon", "sisyphus", "charizard", "ares", "nous-light",
+                 "gold"}
 
 AA_TEXT = 4.5
 AA_LARGE = 3.0
@@ -85,6 +98,149 @@ def srgb_to_lab(hex_color: str) -> tuple[float, float, float]:
 
 def delta_e(a: str, b: str) -> float:
     return math.dist(srgb_to_lab(a), srgb_to_lab(b))
+
+
+# ---------------------------------------------------------------------------
+# Desktop plugin — cross-check plugin.js against the palette source
+# ---------------------------------------------------------------------------
+
+PLUGIN_ID = "hearthglass-themes"
+
+
+def _check_color_block(label: str, block: dict, failures: list[str]) -> None:
+    for key, value in block.items():
+        if not isinstance(value, str) or not HEX.match(value):
+            failures.append(f"plugin {label}: {key} = {value!r} is not #rrggbb")
+
+
+def audit_plugin(failures: list[str]) -> int:
+    """Load plugin.js in Node and hold every payload to the derivation.
+
+    Returns the number of themes checked (0 when the plugin cannot load).
+    The expected values are re-derived here from the same Lua inputs build.py
+    reads — the plugin is never compared against build.py's own output alone,
+    so drift in build.py's table would still show up against the source.
+    """
+    plugin_path = build.DESKTOP_PLUGIN
+    if not plugin_path.is_file():
+        failures.append(f"missing {plugin_path.relative_to(build.REPO)}; "
+                        "run python3 hermes/build.py")
+        return 0
+
+    # Committed file must be exactly what build.py generates now.
+    if plugin_path.read_text() != build.desktop_plugin_js(build.desktop_themes()):
+        failures.append(f"{plugin_path.relative_to(build.REPO)} is stale; "
+                        "run python3 hermes/build.py")
+
+    extractor = Path(__file__).resolve().parent / "check-plugin.mjs"
+    proc = subprocess.run(
+        ["node", str(extractor), str(plugin_path)],
+        capture_output=True, text=True, timeout=60,
+    )
+    if proc.returncode != 0:
+        failures.append(f"plugin extractor failed (exit {proc.returncode}): "
+                        f"{proc.stderr.strip()[:300]}")
+        return 0
+    try:
+        payload = json.loads(proc.stdout)
+    except json.JSONDecodeError as error:
+        failures.append(f"plugin extractor output is not JSON: {error}")
+        return 0
+
+    if payload.get("id") != PLUGIN_ID:
+        failures.append(f"plugin id = {payload.get('id')!r}, expected {PLUGIN_ID!r} "
+                        "(must match the install folder name)")
+    if not payload.get("name"):
+        failures.append("plugin has no display name")
+
+    regs = payload.get("registrations") or []
+    if len(regs) != len(build.FAMILY_ORDER):
+        failures.append(f"plugin registers {len(regs)} themes, expected "
+                        f"{len(build.FAMILY_ORDER)}")
+
+    # Re-derive the expected payload straight from the palette source.
+    derived = build.desktop_themes()
+    faces = build.faces()
+    custom_total = 0
+    by_name = {}
+    for reg in regs:
+        if reg.get("area") != "themes":
+            failures.append(f"plugin {reg.get('id')!r}: area = {reg.get('area')!r}, "
+                            "expected 'themes' (THEMES_AREA)")
+        data = reg.get("data") or {}
+        name = data.get("name")
+        by_name[name] = data
+        if reg.get("id") != name:
+            failures.append(f"plugin registration id {reg.get('id')!r} != "
+                            f"theme name {name!r}")
+        for field in ("name", "label", "description"):
+            if not isinstance(data.get(field), str) or not data[field]:
+                failures.append(f"plugin {name}: {field} missing or not a string")
+        if isinstance(data.get("description"), str) and len(data["description"]) > 60:
+            failures.append(f"plugin {name}: description is "
+                            f"{len(data['description'])} chars, over the 60-char cap")
+        if name in BUILTIN_SKINS:
+            failures.append(f"plugin {name}: collides with a built-in desktop theme")
+
+        for block_key in ("colors", "darkColors"):
+            block = data.get(block_key) or {}
+            for required in build.REQUIRED_DESKTOP_KEYS:
+                if required not in block:
+                    failures.append(f"plugin {name} {block_key}: missing required "
+                                    f"key {required!r}")
+            _check_color_block(f"{name} {block_key}", block, failures)
+
+        for term_key in ("terminal", "darkTerminal"):
+            block = data.get(term_key) or {}
+            missing = [k for k in build.TERMINAL_KEYS if k not in block]
+            if missing:
+                failures.append(f"plugin {name} {term_key}: missing "
+                                f"{', '.join(missing)}")
+            _check_color_block(f"{name} {term_key}", block, failures)
+
+        css = data.get("customCSS") or ""
+        custom_total += len(css.encode())
+        if not css:
+            failures.append(f"plugin {name}: customCSS empty")
+
+        # Slot-for-slot equality with the values re-derived from the source.
+        expected_theme = derived.get(name or "")
+        if expected_theme is None:
+            failures.append(f"plugin {name}: not one of the nine families")
+            continue
+        for block_key in ("colors", "darkColors", "terminal", "darkTerminal"):
+            got = data.get(block_key) or {}
+            want = expected_theme[block_key]
+            for slot, value in want.items():
+                if str(got.get(slot, "")).lower() != value.lower():
+                    failures.append(f"plugin {name} {block_key}.{slot}: shipped "
+                                    f"{got.get(slot)!r}, derivation implies {value!r}")
+            extra = sorted(set(got) - set(want))
+            if extra:
+                failures.append(f"plugin {name} {block_key}: unexpected slots {extra}")
+        # Face polarity: each face's sidebar sits on its own paper's side.
+        for block_key, face in (("colors", "light"), ("darkColors", "dark")):
+            rail = (data.get(block_key) or {}).get("sidebarBackground", "")
+            if not rail:
+                continue
+            paper = faces[name][face]["base7"]
+            # Same luminance side of mid-grey as the paper: light rails stay
+            # light (~0.8), dark rails stay dark (~0.03).
+            if (build.luminance(rail) > 0.5) != (build.luminance(paper) > 0.5):
+                failures.append(f"plugin {name} {block_key}: sidebarBackground "
+                                f"{rail} sits on the wrong side of {face} "
+                                f"paper {paper}")
+
+    for key in build.FAMILY_ORDER:
+        if key not in by_name:
+            failures.append(f"plugin: family {key} never registered")
+
+    if custom_total > 32768:
+        failures.append(f"plugin: customCSS total is {custom_total} bytes, "
+                        "over the 32 KiB cap")
+
+    print(f"plugin: {len(regs)} DesktopThemes, {custom_total} bytes customCSS")
+    return len(regs)
 
 
 def main() -> int:
@@ -165,13 +321,16 @@ def main() -> int:
         print(f"  {face}: {len(families)} families, closest surface pair "
               f"{closest[1]}/{closest[2]} ΔE {closest[0]:.1f}")
 
+    themes_checked = audit_plugin(failures)
+
     print("-" * 78)
     if failures:
         for line in failures:
             print("FAIL " + line)
         print(f"{len(failures)} failure(s)")
         return 1
-    print(f"{len(skins)} skins checked, no failures")
+    print(f"{len(skins)} skins checked, {themes_checked} plugin themes checked, "
+          "no failures")
     return 0
 
 

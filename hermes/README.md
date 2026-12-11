@@ -82,3 +82,67 @@ editor.
 `customCSS` sets two desktop tokens only — the text-selection wash and the tool
 diff tints — so selection and diffs pick up the family hue. Everything else is
 the palette.
+
+## Desktop picker plugin
+
+The YAML skins paint the TUI and CLI while one is active (`display.skin`). The
+standalone plugin in `hermes/desktop-plugin/plugin.js` is the second door to
+the same palettes: it registers one dual-face theme per family in the desktop
+picker's `THEMES_AREA`, so every family lists whether or not its skin is
+active. `colors` carries the light face and `darkColors` the dark face, and
+the desktop mode toggle switches between them. Registering only lists a
+theme; picking one is still done in Appearance or with `Cmd-K`.
+
+On a fresh machine:
+
+```bash
+mkdir -p "$HERMES_HOME/desktop-plugins/hearthglass-themes"
+cp hermes/desktop-plugin/plugin.js "$HERMES_HOME/desktop-plugins/hearthglass-themes/"
+```
+
+The desktop app hot-reloads plugins within seconds. If a family does not
+appear, run `Cmd-K` → Reload desktop plugins.
+
+Each face derives its `DesktopTheme` slots from the expanded palette
+(`crimson` is the family hero, landed in slot `orange` after expansion):
+
+| DesktopTheme slot | Derivation |
+| --- | --- |
+| `background` | `base7` (bg) |
+| `foreground` | `base0` (fg) |
+| `primary` | crimson |
+| `primaryForeground` | `#161616` / `#ffffff`, whichever clears 4.5:1 against primary (ties → white) |
+| `card` | `base6` (bg2) |
+| `cardForeground` | `base0` |
+| `muted` | `base6` (bg2) |
+| `mutedForeground` | `base3` (comment) |
+| `popover` | `base6` (bg2) |
+| `popoverForeground` | `base0` |
+| `secondary` | `base6` (bg2) |
+| `secondaryForeground` | `base3` |
+| `accent` | crimson |
+| `accentForeground` | the same contrast pick as `primaryForeground` (on crimson) |
+| `border` | `base4` |
+| `input` | `base4` |
+| `ring` | crimson |
+| `midground` | crimson |
+| `midgroundForeground` | the same contrast pick (on crimson) |
+| `composerRing` | crimson |
+| `destructive` | `red` |
+| `destructiveForeground` | `#ffffff` (the loud red fill carries white text) |
+| `sidebarBackground` | `blend(base7, paper_end, 0.96)` — one step toward the ramp end nearest the face's paper: `base6` on a light face, `base0` on a dark face |
+| `sidebarBorder` | `base4` |
+| `userBubble` | `blend(base5 toward background, 0.35)` — a tint of `base5` lifted toward the surface |
+| `userBubbleBorder` | `base4` |
+
+Terminal ANSI (`terminal` is the light face, `darkTerminal` the dark):
+`foreground` is `base0`, `cursor` is crimson, `selectionBackground` is
+`base5`; `black` is `base7` shifted toward `base0` by 0.25; red, green,
+yellow, blue, magenta and cyan map to `red`, `green`, `yellow`, `blue`,
+`purple` and `cyan`, and white is `base0`; `brightBlack` is `base3`,
+`brightWhite` is `base0`, and the other brights are
+`blend(light_* slab, base0, 0.55)`.
+
+`customCSS` scopes the same two tokens per face: the selection wash is the
+hero at 42%, the diff add tint is `green` at 14% and the diff remove tint is
+`red` at 14%. No `typography` key is emitted, so the desktop defaults apply.

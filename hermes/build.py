@@ -16,7 +16,7 @@ the editor family without the build saying so.
 
 Run from the repository root:
 
-    python3 hermes/build.py            # write hermes/skins/*.yaml + preview.html
+    python3 hermes/build.py            # skins + desktop-plugin/plugin.js + preview.html
     python3 hermes/build.py --check    # fail if the committed output is stale
 
 Then copy the skins into a Hermes profile and pick one:
@@ -24,6 +24,13 @@ Then copy the skins into a Hermes profile and pick one:
     mkdir -p "$HERMES_HOME/skins"
     cp hermes/skins/*.yaml "$HERMES_HOME/skins/"
     hermes config set display.skin hearthglass
+
+The YAML skins only paint while one is active (`display.skin`). The desktop
+plugin registers one dual-face DesktopTheme per family in the THEMES_AREA
+picker, so every family lists whether or not its skin is active:
+
+    mkdir -p "$HERMES_HOME/desktop-plugins/hearthglass-themes"
+    cp hermes/desktop-plugin/plugin.js "$HERMES_HOME/desktop-plugins/hearthglass-themes/"
 """
 
 from __future__ import annotations
@@ -38,6 +45,7 @@ ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
 SKINS = ROOT / "skins"
 PREVIEW = ROOT / "preview.html"
+DESKTOP_PLUGIN = ROOT / "desktop-plugin" / "plugin.js"
 
 THEMES_LUA = REPO / "lua" / "hearthglass" / "themes.lua"
 COLORS_LUA = REPO / "lua" / "hearthglass" / "colors.lua"
@@ -439,6 +447,275 @@ def skin_name(key: str, face: str) -> str:
     return key if face == "dark" else f"{key}-light"
 
 
+# ---------------------------------------------------------------------------
+# Desktop plugin — one dual-face DesktopTheme per family (THEMES_AREA)
+# ---------------------------------------------------------------------------
+#
+# The YAML skins paint only while active (display.skin feeds $backendThemes at
+# most one entry). The standalone plugin registers a full DesktopTheme per
+# family instead: `colors` carries the LIGHT face, `darkColors` the DARK face,
+# and the desktop's own mode toggle switches between them (see
+# paletteFor() in apps/desktop/src/themes/context.tsx). Registering only lists
+# the theme in the picker; selecting it is the user's pick via setTheme /
+# requestTheme.
+#
+# Derivation rules (semantic; hexes come from the expanded palette, never
+# hand-copied). `crimson` is the compact hero; after expansion it lives in
+# slot `orange` (see expand()), so every "crimson" row below reads p["orange"].
+#
+#   background          = base7 (bg)
+#   foreground          = base0 (fg)
+#   primary             = crimson
+#   primaryForeground   = #161616 / #ffffff, whichever clears 4.5:1 against
+#                         primary (desktop readableInk pair; ties → white)
+#   card                = bg2 (base6)
+#   cardForeground      = base0
+#   muted               = bg2 (base6)
+#   mutedForeground     = base3 (comment)
+#   popover             = bg2 (base6)
+#   popoverForeground   = base0
+#   secondary           = bg2 (base6)
+#   secondaryForeground = base3
+#   accent              = crimson
+#   accentForeground    = same contrast pick as primaryForeground (on crimson)
+#   border              = base4
+#   input               = base4
+#   ring                = crimson
+#   midground           = crimson
+#   midgroundForeground = same contrast pick (on crimson)
+#   composerRing        = crimson
+#   destructive         = red
+#   destructiveForeground = #ffffff (the loud red fill carries white text)
+#   sidebarBackground   = blend(base7, paper_end, 0.96) — the surface shifted
+#                         one step toward the ramp end nearest the face's paper
+#                         (see desktop_colors): base7 nudged toward base6 on a
+#                         light face, toward base0 on a dark face, so the rail
+#                         stays a shade apart from the surface without inverting
+#   sidebarBorder       = base4
+#   userBubble          = blend(base5 toward background, 0.35) — a documented
+#                         tint of base5, lifted toward the surface it floats on
+#   userBubbleBorder    = base4
+#   typography          = mirrors the Syntax slabs: fontMono carries the
+#                         syntax_* text ramp collapsed into one stack note,
+#                         fontSans omitted (desktop default sans applies)
+#
+# Terminal ANSI (per face; `terminal` = light face, `darkTerminal` = dark):
+#   foreground = base0, cursor = crimson, selectionBackground = base5
+#   black = base7 shifted toward base0 0.25 (a visible chip on the surface),
+#   red/green/yellow/blue/magenta/cyan = red/green/gold( yellow)/blue/
+#   purple/cyan, white = base0, brights = the matching light_* slab lightened
+#   toward base0: blend(slab, base0, 0.55). The slabs are colors.lua's own
+#   background tints (light_*), so brights stay inside the family temperature.
+#   brightBlack = base3, brightWhite = base0.
+
+DESKTOP_COLOR_ORDER = [
+    "background", "foreground", "card", "cardForeground", "muted",
+    "mutedForeground", "popover", "popoverForeground", "primary",
+    "primaryForeground", "secondary", "secondaryForeground", "accent",
+    "accentForeground", "border", "input", "ring", "midground",
+    "midgroundForeground", "composerRing", "destructive",
+    "destructiveForeground", "sidebarBackground", "sidebarBorder",
+    "userBubble", "userBubbleBorder",
+]
+
+# Keys the desktop drops a theme without (types.ts REQUIRED_COLOR_KEYS).
+REQUIRED_DESKTOP_KEYS = ["background", "foreground", "primary"]
+
+TERMINAL_KEYS = [
+    "foreground", "cursor", "selectionBackground", "black", "red", "green",
+    "yellow", "blue", "magenta", "cyan", "white", "brightBlack",
+    "brightRed", "brightGreen", "brightYellow", "brightBlue",
+    "brightMagenta", "brightCyan", "brightWhite",
+]
+
+
+def _readable_on(bg: str) -> str:
+    """Desktop readableInk pair (#161616/#ffffff); ties go to white."""
+    return "#ffffff" if contrast(bg, "#ffffff") >= contrast(bg, "#161616") else "#161616"
+
+
+def _contrast_pick(crimson: str) -> str:
+    """#161616 or #ffffff, higher contrast against crimson (clears 4.5:1)."""
+    if contrast(crimson, "#161616") > contrast(crimson, "#ffffff"):
+        return "#161616"
+    return "#ffffff"
+
+
+def _paper_end(p: dict[str, str]) -> str:
+    """Ramp end nearest this face's paper (base7).
+
+    Deepwhite keeps the ramp ordered base0→base7, but which end is the paper
+    flips per face: on a light face base7 is the light paper (base0 is dark
+    ink); on a dark face base0 is the light paper (base7 is dark ink). The end
+    nearest base7 is therefore base6 on a light face and base0 on a dark face.
+    Whichever it is, blending base7 toward it keeps the sidebar the same shade
+    family as the surface it sits beside.
+    """
+    return p["base0"] if luminance(p["base0"]) > luminance(p["base7"]) else p["base6"]
+
+
+def desktop_colors(p: dict[str, str]) -> dict[str, str]:
+    """One expanded face palette → a full DesktopThemeColors payload."""
+    crimson = p["orange"]
+    on_crimson = _contrast_pick(crimson)
+    # Sidebar: base7 shifted one step toward the ramp end nearest the paper —
+    # toward base6 on light faces (stays light), toward base0 on dark faces
+    # (stays dark). Anchoring on base0 alone inverted the light sidebar.
+    rail = blend(p["base7"], _paper_end(p), 0.96)
+    return {
+        "background": p["base7"],
+        "foreground": p["base0"],
+        "card": p["base6"],
+        "cardForeground": p["base0"],
+        "muted": p["base6"],
+        "mutedForeground": p["base3"],
+        "popover": p["base6"],
+        "popoverForeground": p["base0"],
+        "primary": crimson,
+        "primaryForeground": on_crimson,
+        "secondary": p["base6"],
+        "secondaryForeground": p["base3"],
+        "accent": crimson,
+        "accentForeground": on_crimson,
+        "border": p["base4"],
+        "input": p["base4"],
+        "ring": crimson,
+        "midground": crimson,
+        "midgroundForeground": on_crimson,
+        "composerRing": crimson,
+        "destructive": p["red"],
+        "destructiveForeground": "#ffffff",
+        "sidebarBackground": rail,
+        "sidebarBorder": p["base4"],
+        "userBubble": blend(p["base5"], p["base7"], 0.35),
+        "userBubbleBorder": p["base4"],
+    }
+
+
+def desktop_terminal(p: dict[str, str]) -> dict[str, str]:
+    """One expanded face → its ANSI palette (xterm ITheme minus background)."""
+    crimson = p["orange"]
+    return {
+        "foreground": p["base0"],
+        "cursor": crimson,
+        "selectionBackground": p["base5"],
+        "black": blend(p["base0"], p["base7"], 0.25),
+        "red": p["red"],
+        "green": p["green"],
+        "yellow": p["yellow"],
+        "blue": p["blue"],
+        "magenta": p["purple"],
+        "cyan": p["cyan"],
+        "white": p["base0"],
+        "brightBlack": p["base3"],
+        "brightRed": blend(p["light_red"], p["base0"], 0.55),
+        "brightGreen": blend(p["light_green"], p["base0"], 0.55),
+        "brightYellow": blend(p["light_yellow"], p["base0"], 0.55),
+        "brightBlue": blend(p["light_blue"], p["base0"], 0.55),
+        "brightMagenta": blend(p["light_purple"], p["base0"], 0.55),
+        "brightCyan": blend(p["light_cyan"], p["base0"], 0.55),
+        "brightWhite": p["base0"],
+    }
+
+
+def desktop_custom_css(name: str, light: dict[str, str], dark: dict[str, str]) -> str:
+    """Per-face selection/diff tokens scoped to the family name.
+
+    `data-hermes-theme` carries the DesktopTheme name with the mode suffix
+    stripped (context.tsx applyTheme), so both faces share one selector and
+    the light/dark `.dark` class picks the wash. Values mirror the YAML
+    custom_css() tints: hero 42%, green/red 14%.
+    """
+    return (
+        f"html:root[data-hermes-theme='{name}'] {{\n"
+        f"  --ui-selection-background: color-mix(in srgb, {light['orange']} 42%, transparent);\n"
+        f"  --ui-diff-add-background: color-mix(in srgb, {light['green']} 14%, transparent);\n"
+        f"  --ui-diff-remove-background: color-mix(in srgb, {light['red']} 14%, transparent);\n"
+        f"}}\n"
+        f"html:root[data-hermes-theme='{name}'].dark {{\n"
+        f"  --ui-selection-background: color-mix(in srgb, {dark['orange']} 42%, transparent);\n"
+        f"  --ui-diff-add-background: color-mix(in srgb, {dark['green']} 14%, transparent);\n"
+        f"  --ui-diff-remove-background: color-mix(in srgb, {dark['red']} 14%, transparent);\n"
+        f"}}\n"
+    )
+
+
+def desktop_themes() -> dict[str, dict]:
+    """{family: full DesktopTheme} — colors=light face, darkColors=dark face."""
+    themes = read_themes()
+    all_faces = faces()
+    verify_against_kde(all_faces)
+    out: dict[str, dict] = {}
+    for key in FAMILY_ORDER:
+        theme = themes[key]
+        light = all_faces[key]["light"]
+        dark = all_faces[key]["dark"]
+        # ≤60 chars: trim the KDE tagline at a word boundary, drop the
+        # trailing period so the picker line reads as a fragment.
+        description = theme["tagline"].rstrip(".")
+        if len(description) > 60:
+            cut = description[:60].rsplit(" ", 1)[0].rstrip(",;:—- ")
+            description = cut
+        out[key] = {
+            "name": key,
+            "label": theme["name"],
+            "description": description,
+            "colors": desktop_colors(light),
+            "darkColors": desktop_colors(dark),
+            "terminal": desktop_terminal(light),
+            "darkTerminal": desktop_terminal(dark),
+            "customCSS": desktop_custom_css(key, light, dark),
+        }
+    return out
+
+
+def desktop_plugin_js(themes: dict[str, dict]) -> str:
+    """plugin.js text: one THEMES_AREA registration per family, in order."""
+    blocks = []
+    for key in FAMILY_ORDER:
+        t = themes[key]
+        payload = {
+            "name": t["name"],
+            "label": t["label"],
+            "description": t["description"],
+            "colors": t["colors"],
+            "darkColors": t["darkColors"],
+            "terminal": t["terminal"],
+            "darkTerminal": t["darkTerminal"],
+            "customCSS": t["customCSS"],
+        }
+        blocks.append(
+            "  ctx.register({\n"
+            f"    id: '{key}',\n"
+            "    area: THEMES_AREA,\n"
+            f"    data: {json.dumps(payload, indent=2)}\n"
+            "  })\n"
+        )
+    body = ",\n".join(b.rstrip("\n") for b in blocks)
+    return (
+        "// hearthglass themes — generated by hermes/build.py. Do not edit;\n"
+        "// run `python3 hermes/build.py` from the repository root instead.\n"
+        "//\n"
+        "// Standalone desktop plugin: registers one dual-face DesktopTheme per\n"
+        "// hearthglass family (colors = light face, darkColors = dark face) so\n"
+        "// every family lists in the theme picker whether or not its YAML skin\n"
+        "// is the active display.skin. Registering only lists a theme; picking\n"
+        "// one happens in Appearance / Cmd-K (setTheme / requestTheme).\n"
+        "\n"
+        "import { THEMES_AREA } from '@hermes/plugin-sdk'\n"
+        "\n"
+        f"const ID = 'hearthglass-themes'\n"
+        "\n"
+        "export default {\n"
+        "  id: ID, // must match the folder name\n"
+        "  name: 'Hearthglass Themes',\n"
+        "  register(ctx) {\n"
+        f"{body}\n"
+        "  }\n"
+        "}\n"
+    )
+
+
 def build_skins() -> dict[str, dict]:
     themes = read_themes()
     all_faces = faces()
@@ -602,10 +879,12 @@ def preview_html(skins: dict[str, dict]) -> str:
 
 def main(argv: list[str]) -> int:
     skins = build_skins()
+    plugin_text = desktop_plugin_js(desktop_themes())
     outputs: dict[Path, str] = {
         SKINS / f"{name}.yaml": yaml_text(skin) for name, skin in skins.items()
     }
     outputs[PREVIEW] = preview_html(skins)
+    outputs[DESKTOP_PLUGIN] = plugin_text
 
     if "--check" in argv:
         stale = [str(path.relative_to(REPO)) for path, text in outputs.items()
@@ -615,13 +894,15 @@ def main(argv: list[str]) -> int:
             for path in stale:
                 print("  " + path, file=sys.stderr)
             return 1
-        print(f"hermes: {len(skins)} skins and preview.html are up to date")
+        print(f"hermes: {len(skins)} skins, desktop plugin and preview.html are up to date")
         return 0
 
     SKINS.mkdir(parents=True, exist_ok=True)
+    DESKTOP_PLUGIN.parent.mkdir(parents=True, exist_ok=True)
     for path, text in outputs.items():
         path.write_text(text)
-    print(f"wrote {len(skins)} skins to hermes/skins/ and hermes/preview.html")
+    print(f"wrote {len(skins)} skins to hermes/skins/, hermes/desktop-plugin/plugin.js "
+          f"and hermes/preview.html")
     return 0
 
 
