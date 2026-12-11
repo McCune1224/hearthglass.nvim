@@ -176,6 +176,21 @@ Then choose "Hearthglass", "Sea Glass", "Frosted Glass" and friends under
 **Settings → Appearance → Themes**. Drop `--install` to write the themes into
 `obsidian/` in the repository instead, or add `--theme seaglass` for one family.
 
+## Hermes Desktop
+
+All nine families ship as Hermes skins, dark and light, in `hermes/skins/`.
+One file themes the Hermes desktop app, its TUI and the CLI at once.
+
+```sh
+python3 hermes/build.py
+python3 hermes/audit.py
+mkdir -p "$HERMES_HOME/skins" && cp hermes/skins/*.yaml "$HERMES_HOME/skins/"
+hermes config set display.skin seaglass
+```
+
+`hermes/preview.html` shows every palette side by side. See
+[`hermes/README.md`](hermes/README.md) for the mapping and the install notes.
+
 ## KDE Plasma
 
 All nine ship as Plasma 6 global themes, light and dark, with the full Clay-style
@@ -201,6 +216,7 @@ nvim --headless -l kitty/export.lua && python3 kitty/hearthglass.py build kitty
 nvim --headless -l zed/build.lua
 nvim --headless -l obsidian/build.lua
 nvim --headless -l kde/export.lua && python3 kde/build.py
+python3 hermes/build.py
 nvim --headless -l scripts/build-readme-assets.lua
 ```
 
